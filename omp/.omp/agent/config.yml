@@ -14,7 +14,7 @@ symbolPreset: nerd
 theme:
   dark: titanium
   light: light
-setupVersion: 2
+setupVersion: 3
 memory:
   backend: mnemopi
 mnemopi:
@@ -52,8 +52,6 @@ skills:
   enabled: true
   enableSkillCommands: true
   customDirectories:
-    # First so the manual launchers win name collisions against upstream
-    # copies (e.g. improve-codebase-architecture in mattpocock-skills).
     - ~/.omp/agent/manual-skills
     - ~/.omp/agent/skill-sources/caveman/skills
     - ~/.omp/agent/skill-sources/ponytail/skills
@@ -74,8 +72,6 @@ skills:
     - improve-codebase-architecture
     - supabase-postgres-best-practices
     - impeccable
-  # The manual launcher above wins the name; drop the upstream duplicate from
-  # discovery (its file stays on disk for the launcher to read).
   ignoredSkills:
     - mattpocock-skills/improve-codebase-architecture
   enableCodexUser: false
@@ -158,3 +154,5 @@ error:
 cycleOrder:
   - default
   - slow
+update:
+  auto: true

@@ -86,8 +86,7 @@ The Wayland bar/launcher pieces may still be stowed on machines that predate `no
 | Endpoint | Served by | Consumed by |
 |---|---|---|
 | `127.0.0.1:11434` | `llama-swap` / `llama-swap-mac` | local agents |
-| `100.102.253.122:8080` | `llama-mac` over Tailscale | Oh My Pi provider `llama-mac` (`kat-coder`) |
-| `100.114.241.90:8080` | `llama-arch` over Tailscale | Oh My Pi provider `llama-arch` (`kat-coder`, `ornith-1.5-35b-a3b`) |
+| `100.114.241.90:18888` | Unsloth Studio, tailnet-only forwarder (`socat` user service) | Oh My Pi provider `unsloth-studio` (`unsloth/Inkling-2-Mini-GGUF`, `unsloth/Qwen4-35B-A3B-GGUF`) |
 | `127.0.0.1:8000/v1` | MTPLX | `little-coder` |
 
 Oh My Pi (`omp/.omp/agent/`) holds the provider and model-role map (`models.yml`, `config.yml`: `slow`, `web`, `judge`, `default`, `smol`, `vision`), MCP servers (`mcp.json`), and skills.
