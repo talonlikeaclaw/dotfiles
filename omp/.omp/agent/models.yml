@@ -15,6 +15,25 @@ providers:
         contextWindow: 163840
         maxTokens: 8192
 
+  flyx:
+    baseUrl: http://127.0.0.1:8080/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: qwen4-35b-a3b
+        name: Qwen4-35B-A3B (FLYX, 256K)
+        contextWindow: 262144
+        maxTokens: 16384
+        input: [text, image]
+        imageInputDecoder: stb
+
+      - id: inkling-2-mini
+        name: Inkling-2-Mini (FLYX, 256K)
+        contextWindow: 262144
+        maxTokens: 16384
+        input: [text, image]
+        imageInputDecoder: stb
+
   opencode-go-decisions:
     baseUrl: https://opencode.ai/inference/go/openai/v1
     api: openai-decisions

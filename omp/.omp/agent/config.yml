@@ -89,7 +89,7 @@ commands:
 composer:
   shape: rail
 tools:
-  approvalMode: yolo
+  approvalMode: always-ask
   approval:
     bash: allow
     read: allow
@@ -107,7 +107,7 @@ security:
 plan:
   defaultOnStartup: false
 secrets:
-  enabled: true
+  enabled: on
 retry:
   rateLimitWalksChain: true
   usageAwareFallback: true
