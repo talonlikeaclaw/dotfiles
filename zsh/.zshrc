@@ -123,3 +123,79 @@ eval "$(tv init zsh)"
 alias o='opencode'
 export OPENCODE_ENABLE_EXA=1
 export PATH=/home/talon/.opencode/bin:$PATH
+
+# flyx local model server + pi launcher
+FLYX_CONFIG="${HOME}/.config/flyx"
+typeset -ga FLYX_SERVE_FLAGS
+FLYX_SERVE_FLAGS=(
+  --ctx 262144 --sessions 1 --kv fp8 --joint-fit on
+  --kv-disk /mnt/documents/ai/kv:150
+  --host 100.114.241.90
+  --chat-template-kwargs '{"preserve_thinking":true}'
+)
+
+# Foreground server with pinned flags: flyx-serve inkling|qwen4
+flyx-serve() {
+  emulate -L zsh
+  local model name key
+  case "${1:-}" in
+    inkling) model="unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS"; name="inkling-2-mini" ;;
+    qwen4)   model="unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";   name="qwen4-35b-a3b" ;;
+    *) print -u2 "usage: flyx-serve inkling|qwen4"; return 2 ;;
+  esac
+  shift
+  key="$(<"${FLYX_CONFIG}/api-key")"
+  [[ -n "$key" ]] || { print -u2 "flyx-serve: missing ${FLYX_CONFIG}/api-key"; return 1; }
+  FLYX_API_KEY="$key" command flyx serve "$model" --name "$name" "${FLYX_SERVE_FLAGS[@]}" "$@"
+}
+
+# Start the matching model if needed, run pi, stop what it started:
+#   flyx-pi inkling -p "explain this repo"
+flyx-pi() {
+  emulate -L zsh
+  local alias_name="${1:-}" model name key base pid loaded log i
+  case "$alias_name" in
+    inkling) model="unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS"; name="inkling-2-mini" ;;
+    qwen4)   model="unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";   name="qwen4-35b-a3b" ;;
+    *) print -u2 "usage: flyx-pi inkling|qwen4 [pi args...]"; return 2 ;;
+  esac
+  shift
+  key="$(<"${FLYX_CONFIG}/api-key")"
+  [[ -n "$key" ]] || { print -u2 "flyx-pi: missing ${FLYX_CONFIG}/api-key"; return 1; }
+  base="http://100.114.241.90:8080"
+
+  loaded="$(curl -fsS -m 2 -H "Authorization: Bearer $key" "$base/v1/models" 2>/dev/null | jq -r '.data[0].id // empty')"
+  if [[ -n "$loaded" ]]; then
+    if [[ "$loaded" != "$name" ]]; then
+      print -u2 "flyx-pi: flyx is serving '$loaded', not '$name'; stop it first (q in its terminal)"
+      return 1
+    fi
+  else
+    log="${TMPDIR:-/tmp}/flyx-${name}.log"
+    FLYX_API_KEY="$key" command flyx serve "$model" --name "$name" "${FLYX_SERVE_FLAGS[@]}" >|"$log" 2>&1 &
+    pid=$!
+    print -u2 "flyx-pi: loading $name (log: $log)"
+    for i in {1..180}; do
+      loaded="$(curl -fsS -m 2 -H "Authorization: Bearer $key" "$base/v1/models" 2>/dev/null | jq -r '.data[0].id // empty')"
+      [[ "$loaded" == "$name" ]] && break
+      if ! kill -0 "$pid" 2>/dev/null; then
+        print -u2 "flyx-pi: flyx exited; see $log"
+        return 1
+      fi
+      sleep 2
+    done
+    if [[ "$loaded" != "$name" ]]; then
+      print -u2 "flyx-pi: $name not ready; see $log"
+      kill "$pid" 2>/dev/null
+      return 1
+    fi
+  fi
+
+  command pi --model "flyx/${name}" "$@"
+  local rc=$?
+  if [[ -n "$pid" ]]; then
+    kill "$pid" 2>/dev/null
+    wait "$pid" 2>/dev/null
+  fi
+  return $rc
+}
