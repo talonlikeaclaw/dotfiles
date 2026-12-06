@@ -1,0 +1,45 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "flyx": {
+      "name": "flyx",
+      "baseUrl": "http://100.114.241.90:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "!cat ~/.config/flyx/api-key",
+      "models": [
+        {
+          "id": "inkling-2-mini",
+          "name": "Inkling-2-Mini",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "compat": {
+            "thinkingFormat": "qwen",
+            "supportsReasoningEffort": true
+          },
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "xhigh"
+          }
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4-35B-A3B",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "compat": {
+            "thinkingFormat": "qwen",
+            "supportsReasoningEffort": true
+          },
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "xhigh"
+          }
+        }
+      ]
+    }
+  }
+}

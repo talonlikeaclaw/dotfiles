@@ -1,0 +1,13 @@
+{
+  "lastChangelogVersion": "1.8.0",
+  "defaultProvider": "flyx",
+  "defaultModel": "inkling-2-mini",
+  "defaultThinkingLevel": "medium",
+  "enabledModels": ["flyx/*"],
+  "compaction": {
+    "reserveTokens": 40960,
+    "keepRecentTokens": 20000
+  },
+  "defaultTools": ["read", "bash", "edit", "write", "grep", "find"],
+  "extensions": ["-builtin:llama.cpp"]
+}

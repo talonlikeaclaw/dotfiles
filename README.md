@@ -38,6 +38,7 @@ Each tool is a Stow package that mirrors the target directory tree from `$HOME`.
 | `nvim` | Neovim config (pack-based `lua/`, LSP, indent) |
 | `omp` | Oh My Pi coding-agent config (`~/.omp/agent`) |
 | `opencode` | OpenCode coding-agent config, skills, TUI |
+| `pi` | Pi coding-agent config (`~/.pi/agent/models.json`, `settings.json`) pointing at local flyx |
 | `starship` | Shell prompt |
 | `television` | Fuzzy finder with custom `cable/` channels (sesh, pacman, ssh-hosts, systemd-units, zsh-history, …) |
 | `tmux` | Terminal multiplexer (TPM plugins via submodule) |
