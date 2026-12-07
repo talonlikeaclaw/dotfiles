@@ -3,11 +3,26 @@
   "defaultProvider": "flyx",
   "defaultModel": "inkling-2-mini",
   "defaultThinkingLevel": "medium",
-  "enabledModels": ["flyx/*"],
+  "enabledModels": [
+    "flyx/*"
+  ],
   "compaction": {
     "reserveTokens": 40960,
     "keepRecentTokens": 20000
   },
-  "defaultTools": ["read", "bash", "edit", "write", "grep", "find"],
-  "extensions": ["-builtin:llama.cpp"]
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "find"
+  ],
+  "extensions": [
+    "-builtin:llama.cpp"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@aliou/pi-guardrails@0.24.1\",\"scope\":\"project\"}": "0.24.1",
+    "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"project\"}": "0.48.0"
+  }
 }
