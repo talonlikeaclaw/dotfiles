@@ -23,6 +23,8 @@
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@aliou/pi-guardrails@0.24.1\",\"scope\":\"project\"}": "0.24.1",
-    "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"project\"}": "0.48.0"
+    "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"project\"}": "0.48.0",
+    "{\"source\":\"npm:pi-session-search\",\"scope\":\"project\"}": "1.6.1",
+    "{\"source\":\"npm:pi-session-search@1.6.1\",\"scope\":\"project\"}": "1.6.1"
   }
 }
