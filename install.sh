@@ -18,19 +18,20 @@ cd "$DOTFILES"
 echo "Initializing submodules..."
 git submodule update --init --recursive
 
+# The Herdr desktop app ignores symlinked mod folders/files, so mod sources are
+# copied instead of stowed (herdr-app/.stow-local-ignore keeps them out). This
+# runs before stowing so a stow conflict cannot leave the app without its mods.
+if [[ -d "$DOTFILES/herdr-app/mod-sources" ]]; then
+    echo "Installing Herdr mods..."
+    mkdir -p "$HOME/.config/herdr-app/mods"
+    cp -R "$DOTFILES/herdr-app/mod-sources/." "$HOME/.config/herdr-app/mods/"
+fi
+
 for pkg in "${SHARED[@]}" "${PLATFORM[@]}"; do
     if [[ -d "$pkg" ]]; then
         echo "Stowing $pkg..."
         stow -R --target="$HOME" "$pkg"
     fi
 done
-
-# The Herdr desktop app ignores symlinked mod folders/files, so mod sources are
-# copied instead of stowed.
-if [[ -d "$DOTFILES/herdr-app/mod-sources" ]]; then
-    echo "Installing Herdr mods..."
-    mkdir -p "$HOME/.config/herdr-app/mods"
-    cp -R "$DOTFILES/herdr-app/mod-sources/." "$HOME/.config/herdr-app/mods/"
-fi
 
 echo "Done."
