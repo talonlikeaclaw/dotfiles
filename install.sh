@@ -4,7 +4,7 @@ set -e
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS=$(uname)
 
-SHARED=(bat fastfetch git ghostty gitmux helix herdr kitty nvim omp opencode pi starship television tmux)
+SHARED=(bat fastfetch git ghostty gitmux helix herdr herdr-app kitty nvim omp opencode pi starship television tmux)
 
 if [[ "$OS" == "Darwin" ]]; then
     PLATFORM=(aerospace karabiner-mac llama-swap-mac little-coder-mac wezterm-mac zed-mac zsh-mac)
@@ -24,5 +24,13 @@ for pkg in "${SHARED[@]}" "${PLATFORM[@]}"; do
         stow -R --target="$HOME" "$pkg"
     fi
 done
+
+# The Herdr desktop app ignores symlinked mod folders/files, so mod sources are
+# copied instead of stowed.
+if [[ -d "$DOTFILES/herdr-app/mod-sources" ]]; then
+    echo "Installing Herdr mods..."
+    mkdir -p "$HOME/.config/herdr-app/mods"
+    cp -R "$DOTFILES/herdr-app/mod-sources/." "$HOME/.config/herdr-app/mods/"
+fi
 
 echo "Done."

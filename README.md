@@ -33,7 +33,8 @@ Each tool is a Stow package that mirrors the target directory tree from `$HOME`.
 | `ghostty` | GPU-accelerated terminal emulator |
 | `gitmux` | Git status in tmux status bar |
 | `helix` | Modal text editor written in Rust |
-| `herdr` | Terminal workspace manager (`prefix` = `ctrl+b`) |
+| `herdr` | Terminal workspace manager (`prefix` = `ctrl+space`) |
+| `herdr-app` | Herdr desktop app (keys, settings, Catppuccin theme, tmux-prefix mod) |
 | `kitty` | Terminal emulator with per-project session files |
 | `nvim` | Neovim config (pack-based `lua/`, LSP, indent) |
 | `omp` | Oh My Pi coding-agent config (`~/.omp/agent`) |

@@ -19,7 +19,7 @@ No build, test, lint, or typecheck steps — this is a config-only repo.
 
 Package lists are the source of truth in `install.sh` (`SHARED` + `PLATFORM`); `README.md` mirrors them. Keep both in sync when adding a package.
 
-- **Shared** (all platforms): `bat`, `fastfetch`, `git`, `ghostty`, `gitmux`, `helix`, `herdr`, `kitty`, `nvim`, `omp`, `opencode`, `starship`, `television`, `tmux`
+- **Shared** (all platforms): `bat`, `fastfetch`, `git`, `ghostty`, `gitmux`, `helix`, `herdr`, `herdr-app`, `kitty`, `nvim`, `omp`, `opencode`, `starship`, `television`, `tmux`
 - **macOS-only**: `aerospace`, `karabiner-mac`, `llama-swap-mac`, `little-coder-mac`, `wezterm-mac`, `zed-mac`, `zsh-mac`
 - **Linux-only**: `llama-swap`, `niri`, `noctalia`, `wezterm`, `zed`, `zsh`
 - **Not installed by `install.sh`**: `ironbar`, `rofi` (Wayland bar/launcher superseded by `noctalia`); `archive/` (fish, zellij, crush configs kept for reference)
@@ -39,6 +39,7 @@ Subtrees are git submodules: `tmux/.config/tmux/plugins/tpm` (TPM) and the Oh My
 
 ## Gotchas
 
+- `herdr-app` mod sources live in `herdr-app/mod-sources/` and are **copied** by `install.sh`, not stowed: the Herdr desktop app ignores symlinked mod folders and files. The rest of `~/.config/herdr-app` is stowed normally.
 - After editing a stowed config, run `stow -R --target="$HOME" <pkg>` to update the symlink; edits to already-symlinked files are live
 - `zsh` vs `zsh-mac` are separate Stow packages — never stow both on the same machine
 - The `.zshrc` conditionally loads plugins based on `$CONTAINER_ID` — container sessions get a minimal set
