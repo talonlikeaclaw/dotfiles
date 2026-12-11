@@ -53,6 +53,7 @@ Both `omp` and `opencode` keep their skills under the package (`omp/.omp/agent/s
 | `llama-swap` | Local llama.cpp model server (systemd-managed, `127.0.0.1:11434`) |
 | `niri` | Scrollable-tiling Wayland compositor; spawns `noctalia` at startup and `wezterm` on `Mod+T` |
 | `noctalia` | Wayland desktop shell (bar, launcher, control center) |
+| `umbriel` | Wayland compositor (scrolling, dwindle, master, stacking layouts), paired with `noctalia` |
 | `wezterm` | Terminal emulator with per-project session files |
 | `zed` | Zed editor config (settings, keymap, tasks, themes) |
 | `zsh` | Zsh config |

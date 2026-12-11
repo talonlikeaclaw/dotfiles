@@ -21,7 +21,7 @@ Package lists are the source of truth in `install.sh` (`SHARED` + `PLATFORM`); `
 
 - **Shared** (all platforms): `bat`, `fastfetch`, `git`, `ghostty`, `gitmux`, `helix`, `herdr`, `herdr-app`, `kitty`, `nvim`, `omp`, `opencode`, `starship`, `television`, `tmux`
 - **macOS-only**: `aerospace`, `karabiner-mac`, `llama-swap-mac`, `little-coder-mac`, `wezterm-mac`, `zed-mac`, `zsh-mac`
-- **Linux-only**: `llama-swap`, `niri`, `noctalia`, `wezterm`, `zed`, `zsh`
+- **Linux-only**: `llama-swap`, `niri`, `noctalia`, `umbriel`, `wezterm`, `zed`, `zsh`
 - **Not installed by `install.sh`**: `ironbar`, `rofi` (Wayland bar/launcher superseded by `noctalia`); `archive/` (fish, zellij, crush configs kept for reference)
 
 Platform logic lives in `install.sh` — `$OS` check against `Darwin`/`Linux`.

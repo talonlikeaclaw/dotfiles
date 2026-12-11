@@ -9,7 +9,7 @@ SHARED=(bat fastfetch git ghostty gitmux helix herdr herdr-app kitty nvim omp op
 if [[ "$OS" == "Darwin" ]]; then
     PLATFORM=(aerospace karabiner-mac llama-swap-mac little-coder-mac wezterm-mac zed-mac zsh-mac)
 elif [[ "$OS" == "Linux" ]]; then
-    PLATFORM=(llama-swap niri noctalia wezterm zed zsh)
+    PLATFORM=(llama-swap niri noctalia umbriel wezterm zed zsh)
 fi
 
 cd "$DOTFILES"
