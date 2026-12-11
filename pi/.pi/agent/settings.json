@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.0",
   "defaultProvider": "flyx",
-  "defaultModel": "inkling-2-mini",
+  "defaultModel": "qwen4-35b-a3b",
   "defaultThinkingLevel": "medium",
   "enabledModels": [
     "flyx/*"

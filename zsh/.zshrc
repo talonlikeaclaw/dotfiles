@@ -121,6 +121,8 @@ eval "$(tv init zsh)"
 
 # opencode
 alias o='opencode'
+# Long-context Pi fallback via OpenCode Go
+alias pi-long='pi --model opencode-go/deepseek-v4.1-flash'
 export OPENCODE_ENABLE_EXA=1
 export PATH=/home/talon/.opencode/bin:$PATH
 
