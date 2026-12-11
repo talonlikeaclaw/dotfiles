@@ -12,8 +12,11 @@
 
 # Optional split configuration
 # https://docs.noctalia.dev/umbriel/configuration/#include
+# outputs.toml is rewritten by the umbriel-displays plugin, display.toml holds
+# per-output policy the plugin does not know about, last wins. This file must
+# not declare [output.*] of its own, or it overrides the includes.
 [include]
-files = []
+files = ["outputs.toml", "display.toml", "/usr/share/umbriel/effects/border/pulse/effect.toml"]
 
 [include.optional]
 files = []
@@ -24,7 +27,8 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia", "mako", "/usr/lib/polkit-kde-authentication-agent-1"]
+# Noctalia owns the notification daemon; mako is no longer started.
+autostart = ["noctalia", "/usr/lib/polkit-kde-authentication-agent-1"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
@@ -160,6 +164,10 @@ radius = 3
 # screenshot), include /usr/share/umbriel/effects/screen/vignette/effect.toml and
 # set screen_cast = "vignette" in [effects]; add in_capture = true for viewers to see it.
 
+# The bundled pulse preset is included at the top of this file; selected here.
+[effects]
+border = "pulse"
+
 # ==============================================================================
 # Input
 # Enable NumLock for the first physical keyboard; later devices inherit current locks.
@@ -213,8 +221,18 @@ numlock_toggle = true
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "window-kill", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Ctrl+L" = { action = "spawn noctalia msg session lock", repeat = false }
+
+# Panels and screenshots hosted by the Noctalia shell
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+Shift+V" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+Ctrl+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Ctrl+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+Shift+P" = "spawn noctalia msg screenshot-region"
+"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -242,6 +260,16 @@ numlock_toggle = true
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
 "Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "window-swap-left"
+"Mod+Shift+J" = "window-swap-down"
+"Mod+Shift+K" = "window-swap-up"
+"Mod+Shift+L" = "window-swap-right"
+"Mod+grave" = "window-focus-last"
+"Mod+Shift+grave" = "workspace-focus-last"
+"Mod+Ctrl+Tab" = "output-focus-next"
+"Mod+Ctrl+Shift+Tab" = "output-focus-previous"
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold all reverse", repeat = false }
 
 # Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
@@ -264,16 +292,21 @@ numlock_toggle = true
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+C" = "column-center"
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+1" = "workspace-set-layout scrolling"
+"Mod+Alt+2" = "workspace-set-layout dwindle"
+"Mod+Alt+3" = "workspace-set-layout master"
+"Mod+Alt+4" = "workspace-set-layout stacking"
 "Mod+WheelUp" = "window-focus-left"
 "Mod+WheelDown" = "window-focus-right"
 # Magnify the output under the pointer, following it.
 "Mod+Ctrl+WheelUp" = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
 "Mod+O" = { action = "overview-toggle", repeat = false }
-# Optional live window overview, independent of the workspace overview.
-# "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Shift+E" = { action = "cheatsheet-toggle", repeat = false }
 
 # Workspaces
 # Default binds use positional `--index` slots on the current output (for dynamic workspaces).
@@ -290,6 +323,12 @@ numlock_toggle = true
 # "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
 # Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
 # "Mod+Ctrl+3" = "workspace-swap --index 3"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Shift+Page_Down" = "window-move-to-workspace-next"
+"Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+"Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
@@ -308,11 +347,15 @@ numlock_toggle = true
 "Mod+Shift+7" = "window-move-to-workspace --index 7"
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
-# Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+# Scratchpad: the named "term" pad, defined in [[scratchpad]] below. A named
+# pad replaces the implicit default one, so every bind names it.
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad term", repeat = false }
+"Mod+Space" = "scratchpad-toggle term"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad term", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next term"
+
+# Effects
+"Mod+Alt+B" = { action = "effect-border-toggle", repeat = false }
 
 # ==============================================================================
 # Layout
@@ -327,7 +370,7 @@ extent_presets = [0.333, 0.5, 0.667]
 # What a tiled or stacking window's own maximize button does: "column" uses
 # normal layout maximize; "edges" fills the usable area without struts, gaps,
 # or borders. The window-toggle-maximize action is unaffected.
-# client_maximize = "column"
+client_maximize = "edges"
 
 [layout.stacking]
 # drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
@@ -341,6 +384,9 @@ extent_presets = [0.333, 0.5, 0.667]
 default_extent_fraction = 0.5
 # Center the window picked in the overview, as column-center would.
 # center_on_overview_select = true
+
+[layout.tabs]
+middle_click_closes = true
 
 # A tab group shows one window at a time below a bar of titles, and stacks and
 # resizes like any row of its column. Mod+W tabs the focused window with the
@@ -509,6 +555,13 @@ default_pinned = true
 # corner_radius = 0
 # shadow = false
 
+# Terminal scratchpad: toggling it while empty launches kitty, and it hides
+# again once its last window closes.
+[[scratchpad]]
+name = "term"
+spawn_when_empty = "kitty"
+hide_when_empty = true
+
 # ==============================================================================
 # Layer rules
 # https://docs.noctalia.dev/umbriel/layer-rules/
@@ -590,13 +643,6 @@ action = "overview-open"
 # [[layer_rule]]
 # match.namespace = "^noctalia-notification$"
 # block_capture = true
-
-[output.DP-2]
-position = [0, 0]
-
-[output.DP-3]
-position = [-1440, -560]
-transform = "90"
 
 [appearance]
 prefer_no_csd = true

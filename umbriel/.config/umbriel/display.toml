@@ -1,0 +1,15 @@
+# Per-output policy, kept out of outputs.toml because the umbriel-displays
+# plugin rewrites that file on every change. Included after it, so these values
+# win: sdr_white here overrides the 195 the plugin writes.
+#
+# Outputs are named by the monitor identity `umbriel outputs` prints as
+# "Config name".
+
+[output."Microstep MAG 271QPX E2 Unknown"]
+vrr = "fullscreen"
+tearing = false
+hdr = "auto"
+sdr_white = 203
+
+[output."LG Electronics LG ULTRAGEAR 112MXWE23417"]
+vrr = "disabled"

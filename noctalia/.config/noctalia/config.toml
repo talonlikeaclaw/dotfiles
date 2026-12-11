@@ -2,6 +2,8 @@
 font_family = "Maple Mono NF"
 time_format = "{:%H:%M}"
 clipboard_history_max_entries = 10
+umbriel_overview_type_to_launch_enabled = true
+umbriel_overview_close_on_launch_enabled = true
 
 [shell.panel]
 launcher_placement = "floating"
@@ -15,9 +17,28 @@ categories = true
 show_icons = true
 sort_by_usage = true
 
-# Mako remains the notification daemon during this transition.
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+pre_action_fade_seconds = 2.0
+
+[idle.behavior.lock]
+timeout = 600
+action = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 660
+action = "screen_off"
+enabled = true
+
+[idle.behavior.lock-and-suspend]
+timeout = 1800
+action = "lock_and_suspend"
+enabled = true
+
+# Noctalia owns the notification daemon; mako is not started by the compositor.
 [notification]
-enable_daemon = false
+enable_daemon = true
 
 [theme]
 mode = "dark"

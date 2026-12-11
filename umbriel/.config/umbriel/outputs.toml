@@ -4,8 +4,10 @@
 
 [output."LG Electronics LG ULTRAGEAR 112MXWE23417"]
 mode = "2560x1440@143.973"
-position = [2560, 0]
+position = [-1440, -560]
 transform = "90"
 
 [output."Microstep MAG 271QPX E2 Unknown"]
+mode = "2560x1440@239.992"
 position = [0, 0]
+sdr_white = 195
