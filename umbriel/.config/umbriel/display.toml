@@ -20,4 +20,4 @@ vrr = "disabled"
 workspaces = ["main", "code", "game", "media", "chat"]
 
 [output.DP-3]
-workspaces = ["term", "docs"]
+workspaces = ["term", "docs", "watch"]
