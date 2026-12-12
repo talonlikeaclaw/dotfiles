@@ -9,6 +9,7 @@ position = [-1440, -560]
 transform = "90"
 
 [output."Microstep MAG 271QPX E2 Unknown"]
+enabled = true
 mode = "2560x1440@239.992"
 position = [0, 0]
 sdr_white = 195
