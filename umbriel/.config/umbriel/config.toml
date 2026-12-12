@@ -225,6 +225,9 @@ numlock_toggle = true
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+Ctrl+L" = { action = "spawn noctalia msg session lock", repeat = false }
+# Blank both displays; keybinds keep working while they are dark.
+"Mod+F12" = { action = "dpms-off", repeat = false }
+"Mod+Shift+F12" = { action = "dpms-on", repeat = false }
 
 # Panels and screenshots hosted by the Noctalia shell
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
