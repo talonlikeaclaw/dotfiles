@@ -18,7 +18,7 @@ show_icons = true
 sort_by_usage = true
 
 [idle]
-behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+behavior_order = ["lock", "screen-off"]
 pre_action_fade_seconds = 2.0
 
 [idle.behavior.lock]
@@ -31,10 +31,12 @@ timeout = 660
 action = "screen_off"
 enabled = true
 
+# Auto-suspend is off on purpose: herdr is used remotely and rsync backups run
+# against this machine, so it has to stay awake. Suspend by hand when needed.
 [idle.behavior.lock-and-suspend]
 timeout = 1800
 action = "lock_and_suspend"
-enabled = true
+enabled = false
 
 # Noctalia owns the notification daemon; mako is not started by the compositor.
 [notification]

@@ -332,24 +332,20 @@ numlock_toggle = true
 "Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
 "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
 "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+8" = "workspace-switch --index 8"
-"Mod+9" = "workspace-switch --index 9"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+Shift+8" = "window-move-to-workspace --index 8"
-"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+1" = "workspace-switch main"
+"Mod+2" = "workspace-switch code"
+"Mod+3" = "workspace-switch game"
+"Mod+4" = "workspace-switch media"
+"Mod+5" = "workspace-switch chat"
+"Mod+6" = "workspace-switch term"
+"Mod+7" = "workspace-switch docs"
+"Mod+Shift+1" = "window-move-to-workspace main"
+"Mod+Shift+2" = "window-move-to-workspace code"
+"Mod+Shift+3" = "window-move-to-workspace game"
+"Mod+Shift+4" = "window-move-to-workspace media"
+"Mod+Shift+5" = "window-move-to-workspace chat"
+"Mod+Shift+6" = "window-move-to-workspace term"
+"Mod+Shift+7" = "window-move-to-workspace docs"
 # Scratchpad: the named "term" pad, defined in [[scratchpad]] below. A named
 # pad replaces the implicit default one, so every bind names it.
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad term", repeat = false }
@@ -359,6 +355,61 @@ numlock_toggle = true
 
 # Effects
 "Mod+Alt+B" = { action = "effect-border-toggle", repeat = false }
+
+# ==============================================================================
+# Workspaces
+# One named workspace per job, each with the layout that fits it. `home_output`
+# pins the monitor and keeps the layout when the workspace is moved elsewhere.
+# https://docs.noctalia.dev/umbriel/workspaces/
+
+[[workspace]]
+name = "main"
+order = 1
+persistent = true
+layout.mode = "scrolling"
+layout.extent_presets = [0.5, 0.667, 1.0]
+
+[[workspace]]
+name = "code"
+order = 2
+persistent = true
+layout.mode = "master"
+layout.master.position = "left"
+layout.master.default_width_fraction = 0.65
+
+[[workspace]]
+name = "game"
+order = 3
+persistent = true
+layout.mode = "stacking"
+
+[[workspace]]
+name = "media"
+order = 4
+persistent = true
+layout.mode = "scrolling"
+layout.scrolling.default_extent_fraction = 1.0
+
+[[workspace]]
+name = "chat"
+order = 5
+persistent = true
+layout.mode = "dwindle"
+
+[[workspace]]
+name = "term"
+order = 6
+persistent = true
+layout.mode = "scrolling"
+layout.scrolling.default_extent_fraction = 0.5
+
+[[workspace]]
+name = "docs"
+order = 7
+persistent = true
+layout.mode = "master"
+layout.master.position = "left"
+layout.master.default_width_fraction = 0.6
 
 # ==============================================================================
 # Layout
