@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.9.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "flyx",
   "defaultModel": "qwen4-35b-a3b",
   "defaultThinkingLevel": "medium",

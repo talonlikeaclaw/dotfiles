@@ -335,19 +335,17 @@ numlock_toggle = true
 "Mod+1" = "workspace-switch main"
 "Mod+2" = "workspace-switch code"
 "Mod+3" = "workspace-switch game"
-"Mod+4" = "workspace-switch media"
-"Mod+5" = "workspace-switch chat"
+"Mod+4" = "workspace-switch chat"
+"Mod+5" = "workspace-switch media"
 "Mod+6" = "workspace-switch term"
 "Mod+7" = "workspace-switch docs"
-"Mod+8" = "workspace-switch watch"
 "Mod+Shift+1" = "window-move-to-workspace main"
 "Mod+Shift+2" = "window-move-to-workspace code"
 "Mod+Shift+3" = "window-move-to-workspace game"
-"Mod+Shift+4" = "window-move-to-workspace media"
-"Mod+Shift+5" = "window-move-to-workspace chat"
+"Mod+Shift+4" = "window-move-to-workspace chat"
+"Mod+Shift+5" = "window-move-to-workspace media"
 "Mod+Shift+6" = "window-move-to-workspace term"
 "Mod+Shift+7" = "window-move-to-workspace docs"
-"Mod+Shift+8" = "window-move-to-workspace watch"
 # Scratchpad: the named "term" pad, defined in [[scratchpad]] below. A named
 # pad replaces the implicit default one, so every bind names it.
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad term", repeat = false }
@@ -402,20 +400,11 @@ layout.mode = "dwindle"
 name = "term"
 order = 6
 persistent = true
-layout.mode = "scrolling"
-layout.scrolling.default_extent_fraction = 0.5
+layout.mode = "dwindle"
 
 [[workspace]]
 name = "docs"
 order = 7
-persistent = true
-layout.mode = "master"
-layout.master.position = "left"
-layout.master.default_width_fraction = 0.6
-
-[[workspace]]
-name = "watch"
-order = 8
 persistent = true
 layout.mode = "scrolling"
 layout.scrolling.default_extent_fraction = 1.0
