@@ -218,7 +218,7 @@ numlock_toggle = true
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Return" = { action = "spawn wezterm", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+Q" = { action = "window-kill", repeat = false }
@@ -335,17 +335,19 @@ numlock_toggle = true
 "Mod+1" = "workspace-switch main"
 "Mod+2" = "workspace-switch code"
 "Mod+3" = "workspace-switch game"
-"Mod+4" = "workspace-switch chat"
+"Mod+4" = "workspace-switch create"
 "Mod+5" = "workspace-switch media"
 "Mod+6" = "workspace-switch term"
 "Mod+7" = "workspace-switch docs"
+"Mod+8" = "workspace-switch capture"
 "Mod+Shift+1" = "window-move-to-workspace main"
 "Mod+Shift+2" = "window-move-to-workspace code"
 "Mod+Shift+3" = "window-move-to-workspace game"
-"Mod+Shift+4" = "window-move-to-workspace chat"
+"Mod+Shift+4" = "window-move-to-workspace create"
 "Mod+Shift+5" = "window-move-to-workspace media"
 "Mod+Shift+6" = "window-move-to-workspace term"
 "Mod+Shift+7" = "window-move-to-workspace docs"
+"Mod+Shift+8" = "window-move-to-workspace capture"
 # Scratchpad: the named "term" pad, defined in [[scratchpad]] below. A named
 # pad replaces the implicit default one, so every bind names it.
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad term", repeat = false }
@@ -391,7 +393,7 @@ layout.mode = "scrolling"
 layout.scrolling.default_extent_fraction = 1.0
 
 [[workspace]]
-name = "chat"
+name = "create"
 order = 5
 persistent = true
 layout.mode = "dwindle"
@@ -408,6 +410,12 @@ order = 7
 persistent = true
 layout.mode = "scrolling"
 layout.scrolling.default_extent_fraction = 1.0
+
+[[workspace]]
+name = "capture"
+order = 8
+persistent = true
+layout.mode = "dwindle"
 
 # ==============================================================================
 # Layout
@@ -514,6 +522,65 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+# Route applications to their workspace when they open. Names must match a
+# [[workspace]] above. Placement applies once, at open: windows already on
+# screen stay where they are, and later rules win if keys conflict.
+# Terminals are deliberately unrouted so they open where they are invoked;
+# the Mod+Space scratchpad is the quick shell.
+[[window_rule]]
+match.app_id = "^zen$"
+default_workspace = "main"
+
+[[window_rule]]
+match.app_id = "^(firefox|org[.]mozilla[.]firefox)$"
+default_workspace = "main"
+
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]Nautilus$"
+default_workspace = "main"
+
+[[window_rule]]
+match.app_id = "^dev[.]zed[.]Zed$"
+default_workspace = "code"
+
+[[window_rule]]
+match.app_id = "^herdr-app$"
+default_workspace = "code"
+
+[[window_rule]]
+match.app_id = ["^steam$", "^steam_app_[0-9]+$"]
+default_workspace = "game"
+
+[[window_rule]]
+match.app_id = "^com[.]bitwig[.]BitwigStudio$"
+default_workspace = "create"
+
+# OBS and its helpers get their own DP-3 workspace so capture stays off the
+# main monitor without squatting in media. Pavucontrol joins it.
+[[window_rule]]
+match.app_id = "^com[.]obsproject[.]Studio$"
+default_workspace = "capture"
+
+[[window_rule]]
+match.app_id = "^org[.]pulseaudio[.]pavucontrol$"
+default_workspace = "capture"
+
+[[window_rule]]
+match.app_id = "^com[.]mastermindzh[.]tidal-hifi$"
+default_workspace = "media"
+
+[[window_rule]]
+match.app_id = "^mpv$"
+default_workspace = "media"
+
+[[window_rule]]
+match.app_id = "^(md[.]obsidian[.]Obsidian|obsidian)$"
+default_workspace = "docs"
+
+[[window_rule]]
+match.app_id = "^libreoffice-"
+default_workspace = "docs"
+
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
 # match.app_id = "^steam_app_.*$"
@@ -607,11 +674,11 @@ default_pinned = true
 # corner_radius = 0
 # shadow = false
 
-# Terminal scratchpad: toggling it while empty launches kitty, and it hides
+# Terminal scratchpad: toggling it while empty launches WezTerm, and it hides
 # again once its last window closes.
 [[scratchpad]]
 name = "term"
-spawn_when_empty = "kitty"
+spawn_when_empty = "wezterm"
 hide_when_empty = true
 
 # ==============================================================================

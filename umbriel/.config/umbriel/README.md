@@ -26,11 +26,20 @@ includes instead of merging with them.
 
 | Connector | Monitor                   | Mode              | Position      | Transform       | VRR          | HDR    |
 | --------- | ------------------------- | ----------------- | ------------- | --------------- | ------------ | ------ |
-| `DP-2`    | Microstep MAG 271QPX E2   | 2560x1440@239.992 | `0, 0`        | normal          | `fullscreen` | `auto` |
+| `DP-2`    | Microstep MAG 271QPX E2   | 2560x1440@239.992 | `0, 0`        | normal          | `fullscreen` | `off` (manual) |
 | `DP-3`    | LG UltraGear 112MXWE23417 | 2560x1440@143.973 | `-1440, -560` | `90` (portrait) | `disabled`   | off    |
 
 - `sdr_white = 203` on DP-2 (the plugin writes 195; `display.toml` wins).
-- Tearing is off. `hdr = "auto"` only engages when HDR content appears.
+- Tearing is off.
+- HDR is off by default: `hdr = "off"` on DP-2. Flip it to `"on"` in
+  `display.toml` when a game calls for it and back to `"off"` after; a save
+  hot-reloads (`umbriel config validate` first). `"auto"` (HDR metadata in
+  fullscreen) and `"fullscreen"` (any fullscreen) exist but are not used.
+  One-off without editing: `umbriel config set
+  'output."Microstep MAG 271QPX E2 Unknown".hdr' '"on"'`, and
+  `umbriel config unset` that key (or a reload) to restore `"off"`.
+  The umbriel-displays panel's HDR control writes `outputs.toml`, which this
+  file overrides while `hdr` is set here.
 - VRR works on DP-2: the monitor's OSD _Adaptive-Sync_ was enabled on 2026-12-12,
   and `vrr = "fullscreen"` then engages adaptive sync while a fullscreen window
   is on the active workspace. Without that OSD toggle the NVIDIA driver reports
@@ -53,10 +62,11 @@ either monitor. Each output is pinned to its own list
 | `Mod+1` | `main`  | DP-2   | `scrolling`, extents 0.5 / 0.667 / 1.0 | General use; columns keep readable widths at any window count                  |
 | `Mod+2` | `code`  | DP-2   | `master` left, master 0.65             | Editor owns the wide area, terminals and docs stack on the right               |
 | `Mod+3` | `game`  | DP-2   | `stacking`                             | Launchers, Proton popups and overlays float; fullscreen ignores layout         |
-| `Mod+4` | `chat`  | DP-2   | `dwindle`                              | Two to four chats split and always fill the screen                             |
+| `Mod+4` | `create` | DP-2   | `dwindle`                              | Bitwig, Blender and references split and fill the screen                       |
 | `Mod+5` | `media` | DP-3   | `scrolling`, extent 1.0                | Full-width pages for streams, TIDAL and video                                  |
 | `Mod+6` | `term`  | DP-3   | `dwindle`                              | Panes stack at full width; dwindle splits along the longer edge, vertical here |
 | `Mod+7` | `docs`  | DP-3   | `scrolling`, extent 1.0                | One tall page at a time at full 1440 px width; scroll to the next document     |
+| `Mod+8` | `capture` | DP-3 | `dwindle`                              | OBS and capture helpers: OBS full-area alone, extra panels split below it      |
 
 **Portrait layouts.** DP-3 is 1440x2560, so width is the scarce axis: every
 layout there gives windows the full width. `dwindle` on `term` splits
@@ -64,7 +74,7 @@ horizontally (1420x1247 per pane) instead of into two cramped 700 px columns,
 and `media`/`docs` use extent 1.0 so each window is a full-width page. A
 left/right `master` split is right for the landscape panel and wrong here.
 
-All seven are `persistent = true`, so they exist whether or not they hold a
+All eight are `persistent = true`, so they exist whether or not they hold a
 window. `Mod+Shift+<n>` moves the focused window to that workspace.
 
 ### The four layouts
@@ -88,7 +98,7 @@ experimentation; it does not persist. The declared `layout.mode` in each
 
 | Chord              | Action                                                |
 | ------------------ | ----------------------------------------------------- |
-| `Mod+Return`       | Spawn kitty                                           |
+| `Mod+Return`       | Spawn WezTerm                                         |
 | `Mod`              | Noctalia launcher                                     |
 | `Mod+Q`            | Close window                                          |
 | `Mod+Shift+Q`      | Kill window (destructive, no save prompts)            |
@@ -157,9 +167,9 @@ Global extent presets are `[0.333, 0.5, 0.667]`; `main` overrides them with
 
 | Chord                             | Action                                                       |
 | --------------------------------- | ------------------------------------------------------------ |
-| `Mod+1..4`                        | Switch to a DP-2 workspace: main, code, game, chat           |
-| `Mod+5..7`                        | Switch to a DP-3 workspace: media, term, docs                |
-| `Mod+Shift+1..7`                  | Move the focused window there, same numbering                |
+| `Mod+1..4`                        | Switch to a DP-2 workspace: main, code, game, create        |
+| `Mod+5..8`                        | Switch to a DP-3 workspace: media, term, docs, capture      |
+| `Mod+Shift+1..8`                  | Move the focused window there, same numbering                |
 | `Mod+Page_Down` / `Mod+Page_Up`   | Next / previous workspace on this output                     |
 | `Mod+Shift+Page_Down` / `Page_Up` | Move window to next/previous workspace                       |
 | `Mod+Ctrl+Page_Down` / `Page_Up`  | Move the whole workspace to the next/previous output         |
@@ -168,8 +178,33 @@ Global extent presets are `[0.333, 0.5, 0.667]`; `main` overrides them with
 | `Mod+Ctrl+Space`                  | Restore a window from the scratchpad                         |
 | `Mod+Tab`                         | Cycle scratchpad windows                                     |
 
-The scratchpad is named `term` and runs `spawn_when_empty = "kitty"`, so the
-first toggle launches kitty and it hides again when its last window closes.
+The scratchpad is named `term` and runs `spawn_when_empty = "wezterm"`, so the
+first toggle launches WezTerm and it hides again when its last window closes.
+An existing kitty pad window is unaffected until it is closed.
+
+### App routing
+
+Window rules place these apps on their workspace whenever a window opens
+(`default_workspace`), instead of wherever the launch happened. Placement is
+one-shot: a window already on screen stays put until it is closed and reopened.
+
+| Apps (`match.app_id`)           | Opens on                    |
+| ------------------------------- | --------------------------- |
+| Zen, Firefox, Files             | `main`                      |
+| Zed, herdr                      | `code`                      |
+| Steam and `steam_app_*` games   | `game`                      |
+| Bitwig Studio                   | `create`                    |
+| TIDAL, mpv                      | `media`                     |
+| Obsidian, LibreOffice           | `docs`                      |
+| OBS, pavucontrol                | `capture`                   |
+
+`capture` is the second monitor's production space: OBS alone fills it, and
+utilities like the audio mixer split in below without touching the main
+monitor's game, DAW, or editor.
+
+Terminals are intentionally unrouted: `Mod+Return` and other spawns open on the
+current workspace, and the `term` scratchpad covers quick shells. Dialogs follow
+their parent window, so a rule matching the parent also covers its dialogs.
 
 ### Effects
 

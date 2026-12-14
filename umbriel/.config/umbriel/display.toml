@@ -8,7 +8,9 @@
 [output."Microstep MAG 271QPX E2 Unknown"]
 vrr = "fullscreen"
 tearing = false
-hdr = "auto"
+# Manual: flip to "on" when a game wants HDR, back to "off" after.
+# "auto" and "fullscreen" exist but are deliberately not used.
+hdr = "off"
 sdr_white = 203
 
 [output."LG Electronics LG ULTRAGEAR 112MXWE23417"]
@@ -17,7 +19,7 @@ vrr = "disabled"
 # Named workspaces only, in this order. Without this an output stays dynamic and
 # also holds positional workspaces beside the named ones.
 [output.DP-2]
-workspaces = ["main", "code", "game", "chat"]
+workspaces = ["main", "code", "game", "create"]
 
 [output.DP-3]
-workspaces = ["term", "docs", "media"]
+workspaces = ["term", "docs", "media", "capture"]
