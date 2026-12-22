@@ -130,25 +130,28 @@ export PATH=/home/talon/.opencode/bin:$PATH
 FLYX_CONFIG="${HOME}/.config/flyx"
 typeset -ga FLYX_SERVE_FLAGS
 FLYX_SERVE_FLAGS=(
-  --ctx 262144 --sessions 1 --kv fp8 --joint-fit on
+  --ctx 262144 --sessions 1 --kv fp8
   --kv-disk /mnt/documents/ai/kv:150
   --host 100.114.241.90
   --chat-template-kwargs '{"preserve_thinking":true}'
 )
 
-# Foreground server with pinned flags: flyx-serve inkling|qwen4
+# Foreground server with pinned flags: flyx-serve inkling|qwen4|glimmer
 flyx-serve() {
   emulate -L zsh
   local model name key
+  local -a extra
   case "${1:-}" in
     inkling) model="unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS"; name="inkling-2-mini" ;;
     qwen4)   model="unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";   name="qwen4-35b-a3b" ;;
-    *) print -u2 "usage: flyx-serve inkling|qwen4"; return 2 ;;
+    glimmer) model="unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-IQ2_M"; name="muse-glimmer-15-30b"
+             extra=(--drafter-file 'unsloth/Muse-Glimmer-1.5-30B-GGUF:dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf') ;;
+    *) print -u2 "usage: flyx-serve inkling|qwen4|glimmer"; return 2 ;;
   esac
   shift
   key="$(<"${FLYX_CONFIG}/api-key")"
   [[ -n "$key" ]] || { print -u2 "flyx-serve: missing ${FLYX_CONFIG}/api-key"; return 1; }
-  FLYX_API_KEY="$key" command flyx serve "$model" --name "$name" "${FLYX_SERVE_FLAGS[@]}" "$@"
+  FLYX_API_KEY="$key" command flyx serve "$model" --name "$name" "${FLYX_SERVE_FLAGS[@]}" "${extra[@]}" "$@"
 }
 
 # Start the matching model if needed, run pi, stop what it started:
@@ -156,10 +159,13 @@ flyx-serve() {
 flyx-pi() {
   emulate -L zsh
   local alias_name="${1:-}" model name key base pid loaded log i
+  local -a extra
   case "$alias_name" in
     inkling) model="unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS"; name="inkling-2-mini" ;;
     qwen4)   model="unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";   name="qwen4-35b-a3b" ;;
-    *) print -u2 "usage: flyx-pi inkling|qwen4 [pi args...]"; return 2 ;;
+    glimmer) model="unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-IQ2_M"; name="muse-glimmer-15-30b"
+             extra=(--drafter-file 'unsloth/Muse-Glimmer-1.5-30B-GGUF:dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf') ;;
+    *) print -u2 "usage: flyx-pi inkling|qwen4|glimmer [pi args...]"; return 2 ;;
   esac
   shift
   key="$(<"${FLYX_CONFIG}/api-key")"
@@ -174,7 +180,7 @@ flyx-pi() {
     fi
   else
     log="${TMPDIR:-/tmp}/flyx-${name}.log"
-    FLYX_API_KEY="$key" command flyx serve "$model" --name "$name" "${FLYX_SERVE_FLAGS[@]}" >|"$log" 2>&1 &
+    FLYX_API_KEY="$key" command flyx serve "$model" --name "$name" "${FLYX_SERVE_FLAGS[@]}" "${extra[@]}" >|"$log" 2>&1 &
     pid=$!
     print -u2 "flyx-pi: loading $name (log: $log)"
     for i in {1..180}; do
@@ -201,3 +207,4 @@ flyx-pi() {
   fi
   return $rc
 }
+eval "$(mise activate zsh)"

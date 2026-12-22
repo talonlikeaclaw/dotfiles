@@ -34,6 +34,13 @@ providers:
         input: [text, image]
         imageInputDecoder: stb
 
+      - id: muse-glimmer-15-30b
+        name: Muse Glimmer 1.5 30B (FLYX, 256K)
+        contextWindow: 262144
+        maxTokens: 16384
+        input: [text, image]
+        imageInputDecoder: stb
+
   opencode-go-decisions:
     baseUrl: https://opencode.ai/inference/go/openai/v1
     api: openai-decisions

@@ -26,3 +26,6 @@
 	path = omp/.omp/agent/skill-sources/impeccable
 	url = https://github.com/pbakaus/impeccable.git
 	shallow = true
+[submodule "omp/.omp/agent/skill-sources/liquid-glass"]
+	path = omp/.omp/agent/skill-sources/liquid-glass
+	url = https://github.com/bilalgursen/liquid-glass.git

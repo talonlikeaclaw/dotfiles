@@ -60,6 +60,7 @@ skills:
     - ~/.omp/agent/skill-sources/mattpocock-skills/skills/engineering
     - ~/.omp/agent/skill-sources/supabase-agent-skills/skills
     - ~/.omp/agent/skill-sources/impeccable/.agents/skills
+    - ~/.omp/agent/skill-sources/liquid-glass/skills
   includeSkills:
     - caveman
     - ponytail
@@ -72,6 +73,7 @@ skills:
     - improve-codebase-architecture
     - supabase-postgres-best-practices
     - impeccable
+    - liquid-glass
   ignoredSkills:
     - mattpocock-skills/improve-codebase-architecture
   enableCodexUser: false

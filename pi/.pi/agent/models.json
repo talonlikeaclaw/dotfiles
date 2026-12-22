@@ -38,6 +38,22 @@
             "xhigh": "xhigh",
             "max": "xhigh"
           }
+        },
+        {
+          "id": "muse-glimmer-15-30b",
+          "name": "Muse Glimmer 1.5 30B",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "compat": {
+            "supportsReasoningEffort": true
+          },
+          "thinkingLevelMap": {
+            "off": "low",
+            "xhigh": "xhigh",
+            "max": "xhigh"
+          }
         }
       ]
     },
