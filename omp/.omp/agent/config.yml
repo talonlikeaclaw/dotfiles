@@ -12,7 +12,7 @@ modelRoles:
   web: web/exa
 symbolPreset: nerd
 theme:
-  dark: titanium
+  dark: dark-catppuccin
   light: light
 setupVersion: 3
 memory:
