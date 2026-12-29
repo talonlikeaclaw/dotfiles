@@ -1,15 +1,44 @@
 modelRoles:
-  default: opencode-go/deepseek-v4.1-flash
-  smol: opencode-go/deepseek-v4.1-flash
-  slow: opencode-go/glm-5.3:high
-  plan: opencode-go/glm-5.3:high
-  advisor: opencode-go/glm-5.3:low
+  default: opencode-go/muse-ember-1.1
+  smol: opencode-go/hy4-flash
+  plan: openai-codex/gpt-6.2-sol:high
+  advisor: opencode-go/deepseek-v4.1-flash:high
   vision: opencode-go/gemini-4-argon
-  memory: opencode-go/deepseek-v4.1-flash
+  memory: opencode-go/hy4-flash
   task: opencode-go/deepseek-v4.1-flash
   judge: opencode-go-systemone/jev-1.14
   tiny: local/lfm2.5-230m
   web: web/exa
+  slow: openai-codex/gpt-6.2-sol:high
+modelPresets:
+  cheap:
+    modelRoles:
+      default: opencode-go/muse-ember-1.1
+      smol: opencode-go/hy4-flash
+      slow: opencode-go/deepseek-v4.1-flash:high
+      plan: opencode-go/deepseek-v4.1-flash:high
+      advisor: opencode-go/deepseek-v4.1-flash:high
+      task: opencode-go/deepseek-v4.1-flash
+      memory: opencode-go/hy4-flash
+      vision: opencode-go/gemini-4-argon
+      judge: opencode-go-systemone/jev-1.14
+      tiny: local/lfm2.5-230m
+      web: web/exa
+    defaultThinkingLevel: auto
+  quality:
+    modelRoles:
+      default: openai-codex/gpt-6.2-sol
+      smol: opencode-go/muse-ember-1.1
+      slow: openai-codex/gpt-6.2-sol:high
+      plan: openai-codex/gpt-6.2-sol:xhigh
+      advisor: openai-codex/gpt-6.2-sol:high
+      task: opencode-go/deepseek-v4.1-flash
+      memory: opencode-go/hy4-flash
+      vision: opencode-go/gemini-4-argon
+      judge: opencode-go-systemone/jev-1.14
+      tiny: local/lfm2.5-230m
+      web: web/exa
+    defaultThinkingLevel: auto
 symbolPreset: nerd
 theme:
   dark: dark-catppuccin
@@ -25,10 +54,39 @@ compaction:
   enabled: true
   methodOrder:
     - snapcompact
+    - remote
+    - spotlight
+    - handoff
+    - soft
   midTurnEnabled: true
   thresholdPercent: -1
   thresholdTokens: -1
 defaultThinkingLevel: auto
+advisor:
+  enabled: true
+  reviewMode: turn
+  reviewInterval: 2
+  syncBacklog: "off"
+  continueSeverity: concern
+prewalk:
+  enabled: false
+  auto: suggest
+  from: openai-codex/gpt-6.2-sol:high
+  autoTarget: "@initial"
+task:
+  eager: preferred
+  enableLsp: true
+  promptCacheFanout: true
+  agentModelOverrides:
+    reviewer: "@slow"
+    security-reviewer: "@slow"
+    scout: "@smol"
+    sonic: "@smol"
+    task: "@task"
+lsp:
+  diagnosticsOnEdit: true
+  diagnosticsOnWrite: true
+  workspaceDiagnostics: true
 dev:
   autoqaConsent: granted
 mcp:
@@ -99,6 +157,8 @@ tools:
   intentTracing: true
 edit:
   mode: hashline
+  autoRepair:
+    enabled: true
 hideThinkingBlock: true
 autolearn:
   enabled: true
@@ -117,12 +177,21 @@ retry:
     default:
       - opencode-zen/deepseek-v4.1-flash
       - opencode-zen/gpt-6-luna
+    smol:
+      - opencode-go/muse-ember-1.1
+      - opencode-zen/gpt-6-luna
     slow:
       - opencode-zen/glm-5.3
       - opencode-zen/deepseek-v4.1-flash
     plan:
       - opencode-zen/glm-5.3
       - opencode-zen/deepseek-v4.1-flash
+    advisor:
+      - opencode-go/glm-5.3-flash
+      - opencode-zen/deepseek-v4.1-flash
+    task:
+      - opencode-zen/deepseek-v4.1-flash
+      - opencode-zen/gpt-6-luna
     judge:
       - opencode-zen/jev-1.13-free
       - opencode-zen/jev-1.13
