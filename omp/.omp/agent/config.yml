@@ -63,7 +63,7 @@ compaction:
   thresholdTokens: -1
 defaultThinkingLevel: auto
 advisor:
-  enabled: true
+  enabled: false
   reviewMode: turn
   reviewInterval: 2
   syncBacklog: "off"
