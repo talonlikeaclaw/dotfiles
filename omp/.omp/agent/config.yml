@@ -1,5 +1,5 @@
 modelRoles:
-  default: opencode-go/muse-ember-1.1
+  default: opencode-go/deepseek-v4.1-flash
   smol: opencode-go/hy4-flash
   plan: openai-codex/gpt-6.2-sol:high
   advisor: opencode-go/deepseek-v4.1-flash:high
@@ -13,7 +13,7 @@ modelRoles:
 modelPresets:
   cheap:
     modelRoles:
-      default: opencode-go/muse-ember-1.1
+      default: opencode-go/deepseek-v4.1-flash
       smol: opencode-go/hy4-flash
       slow: opencode-go/deepseek-v4.1-flash:high
       plan: opencode-go/deepseek-v4.1-flash:high
@@ -28,7 +28,7 @@ modelPresets:
   quality:
     modelRoles:
       default: openai-codex/gpt-6.2-sol
-      smol: opencode-go/muse-ember-1.1
+      smol: opencode-go/hy4-flash
       slow: openai-codex/gpt-6.2-sol:high
       plan: openai-codex/gpt-6.2-sol:xhigh
       advisor: openai-codex/gpt-6.2-sol:high
@@ -178,8 +178,8 @@ retry:
       - opencode-zen/deepseek-v4.1-flash
       - opencode-zen/gpt-6-luna
     smol:
-      - opencode-go/muse-ember-1.1
       - opencode-zen/gpt-6-luna
+      - opencode-zen/deepseek-v4.1-flash
     slow:
       - opencode-zen/glm-5.3
       - opencode-zen/deepseek-v4.1-flash
